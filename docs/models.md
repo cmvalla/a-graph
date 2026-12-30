@@ -139,8 +139,8 @@ about 5 minutes. Any other error ends it at once. The request that creates the j
 arrived but whose answer was lost would create a second job. `bedrock` has the retries of the AWS SDK instead: 3
 attempts.
 
-A job the run lets go of before it ended is cancelled at the provider: when the run is stopped (`run_timeout`, the
-service shutting down, Ctrl-C on the command line), when a branch beside the group fails, and when the poll of the job
+A job the run lets go of before it ended is cancelled at the provider: when the run is stopped (`run_timeout`,
+`DELETE /runs/{id}`, the service shutting down, Ctrl-C on the command line), when a branch beside the group fails, and when the poll of the job
 fails. The end of the program waits for each cancel, 3 seconds at most. A run stopped while its batch is prepared (on
 `openai` and `bedrock` the requests are first uploaded as a file) sends nothing more, and no job is created. A job whose
 creation was on its way is still created, and cancelled as soon as its id comes, within the same 3 seconds. A cancel

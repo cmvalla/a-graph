@@ -105,7 +105,7 @@ impl Endpoint {
             Endpoint::Start => {
                 let mut ok = serde_json::Map::new();
                 ok.insert("202".into(), json!({ "description": "The run started. The refusals of `POST /run` happen here, before any run is created.", "headers": traceparent, "content": { "application/json": { "schema": {
-                    "type": "object", "properties": { "run": { "type": "string", "description": "The id of the run, random: whoever knows it can watch the run." } }, "required": ["run"], "additionalProperties": false,
+                    "type": "object", "properties": { "run": { "type": "string", "description": "The id of the run, random: whoever knows it can watch or cancel the run." } }, "required": ["run"], "additionalProperties": false,
                 } } } }));
                 json!({
                     "summary": "Starts a graph and answers at once with the id of the run, to watch it while it goes.",

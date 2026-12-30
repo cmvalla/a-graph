@@ -154,7 +154,7 @@ program sends **one** POST with the whole timeline, in OTLP over HTTP with JSON,
 - Every model call outside a batch has a span of kind `CLIENT`, opened before the call and closed when it ends, well
   or badly; the spans of the run, the groups and the nodes are `INTERNAL`. A failed call keeps `error.type`, the
   provider and the HTTP status when its error has one, and no tokens; the spans still open that hold it are marked as
-  failed too. A call still going on when the run is stopped (`run_timeout`, the service shutting down, Ctrl-C on the
+  failed too. A call still going on when the run is stopped (`run_timeout`, `DELETE /runs/{id}`, the service shutting down, Ctrl-C on the
   command line) is closed when the trace is sent, as `interrupted`, with `error.type` `cancelled`.
 - The ids of the spans are random, so two runs in the same trace never share one.
 - Other spans still open at failure are closed as `interrupted`. A failed run is marked as failed.

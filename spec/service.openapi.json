@@ -192,7 +192,7 @@
                   "properties": {
                     "run": {
                       "type": "string",
-                      "description": "The id of the run, random: whoever knows it can watch the run."
+                      "description": "The id of the run, random: whoever knows it can watch or cancel the run."
                     }
                   },
                   "required": [
