@@ -77,6 +77,30 @@ pub fn interpret(
         board_rules(nodes, e, id, &base, &mut errs);
         media_input_rules(nodes, e, &at, resources, &previous, &mut errs);
     }
+    for (i, mem) in external.memory.iter().enumerate() {
+        let Some(synt) = &mem.synt else { continue };
+        let cached = synt
+            .prompt
+            .as_deref()
+            .and_then(|pid| resources.prompts.get(pid))
+            .is_some_and(|p| p.cache);
+        if cached && let Some(llm) = models.get(&synt.model) {
+            let req = ModelRequirements {
+                max_tokens: Some(synt.max_tokens),
+                cache_system: true,
+                ..Default::default()
+            };
+            if let Err(e) = Llm::check(llm, &req) {
+                let at = Path::root()
+                    .key(key::EXTERNAL)
+                    .key(key::MEMORY)
+                    .idx(i)
+                    .key(key::SYNT)
+                    .key(key::MODEL);
+                errs.push(err(at, Rule::NotSupported, e.to_string()));
+            }
+        }
+    }
     errs
 }
 

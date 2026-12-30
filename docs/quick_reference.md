@@ -371,6 +371,7 @@ How a node runs:
 resources:
   prompts:
     - id: analyze
+      cache: true                              # optional: Anthropic ephemeral caching on system text (default false)
       content:
         system: "You are an analyst specialized in contracts."
         user: "Context: {{findings}}\nQuestion: {{user_message}}"

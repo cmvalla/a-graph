@@ -99,5 +99,11 @@ mod logprobs_before_util;
 #[path = "logprobs_in_json/logprobs_in_json.rs"]
 mod logprobs_in_json;
 
-#[path = "prompt_cache/prompt_cache.rs"]
-mod prompt_cache;
+#[path = "prompt_cache_node/prompt_cache_node.rs"]
+mod prompt_cache_node;
+
+#[path = "prompt_cache_refused/prompt_cache_refused.rs"]
+mod prompt_cache_refused;
+
+#[path = "prompt_cache_memory_refused/prompt_cache_memory_refused.rs"]
+mod prompt_cache_memory_refused;

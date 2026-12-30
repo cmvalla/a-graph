@@ -85,11 +85,13 @@ reads a vector database needs a prompt, since `{{chunks}}` has nowhere to go (`p
 A prompt may set `cache: true` (the default is `false`) to mark its `system` text for provider-side prompt caching:
 
 - Only the `system` text is marked (on Anthropic, the cached prefix covers `tools` + `system`).
-- Supported on `anthropic`, `vertex_ai` and `azure_foundry` with publisher `anthropic` (including Anthropic batches),
-  and `bedrock` (non-batch Converse calls). Refused at load (`not_supported`) on `openai`, `gemini`, `mistral`,
-  `ollama`, `custom`, and on Bedrock `batch` nodes.
-- Both Anthropic and Bedrock process prompts below their minimum cacheable length without caching and without returning
-  an error.
+- Supported on `anthropic`, and on `vertex_ai` and `azure_foundry` with publisher `anthropic` (including Anthropic
+  batches). Refused at load (`not_supported`) on `openai`, `gemini`, `mistral`, `ollama`, `custom`, and `bedrock`
+  (including when used as a memory summary `synt.prompt`).
+- Caching only pays off when the `system` text stays identical across calls. If `system` contains a placeholder that
+  changes on every call (such as `{{user_message}}`), Anthropic charges a cache write on every call and nothing is ever
+  read back.
+- Anthropic processes prompts below the minimum cacheable length without caching and without returning an error.
 - On Anthropic, ephemeral cache writes cost 1.25x the base input token price and live for 5 minutes.
 - Cache activity is reported via `cache_read_tokens` and `cache_write_tokens` on `model.call` and `node.end` (see
   [observability](observability.md)).

@@ -1198,7 +1198,7 @@
               },
               "cache": {
                 "type": "boolean",
-                "description": "`true`: marks the system prompt as cacheable for providers that support explicit prompt caching (e.g. Anthropic `cache_control: ephemeral` and Bedrock `cachePoint`). The default is `false`."
+                "description": "`true`: marks the system prompt as cacheable (`cache_control: ephemeral`) on `anthropic`, and on `vertex_ai` and `azure_foundry` with publisher `anthropic`. Refused at load on other providers. The default is `false`."
               }
             },
             "required": [
