@@ -31,7 +31,6 @@ pub(super) fn model(mut o: Obj, errs: &mut Errs) -> Option<Model> {
         max_tokens: o.opt(key::MAX_TOKENS, errs),
         reasoning: o.opt::<Reasoning>(key::REASONING, errs),
         retries,
-        fallback: o.opt::<Vec<String>>(key::FALLBACK, errs).unwrap_or_default(),
         id: id?,
     })
 }

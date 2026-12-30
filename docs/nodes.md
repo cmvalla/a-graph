@@ -40,20 +40,19 @@ fails when it runs. How the two messages reach the prompt is explained in [promp
    the node gives only its final answer.
 5. The answer is delivered.
 
-## Retries and fallback
+## Retries
 
-A node's `model` block can declare `retries` (from 0 to 10, default 0) and an ordered list of `fallback` model ids:
+A node's `model` block can declare `retries` (from 0 to 10, default 0):
 
-- Only **transient** errors are retried or trigger a fallback: network errors, HTTP `429` (rate limit), and `5xx`
-  provider responses. Non-transient errors (such as HTTP `400`, credential errors, or schema mismatches) fail
-  immediately.
+- Only **transient** errors are retried: network errors, HTTP `429` (rate limit), and `5xx` provider responses.
+  Non-transient errors (such as HTTP `400`, credential errors, or schema mismatches) fail immediately.
 - Retries use exponential backoff starting at `200 ms`, doubling on each attempt up to a cap of `12.8 s`. The provider's
   `Retry-After` header is not read.
-- Every retry and every fallback attempt is a separate paid provider call; `model.retry` and `model.fallback` warning
-  events are emitted (see [observability](observability.md)), and `node.end` reports the model that actually answered.
-- Every fallback model is checked at load against the node's requirements (`max_tokens`, `reasoning`, `schema`, tools,
-  media, `logprobs`), just like the primary model.
-- `retries` and `fallback` are not supported on nodes inside a `batch` group and are refused at load (`not_supported`).
+- Every retry is a separate paid provider call; `model.retry` warning events are emitted (see
+  [observability](observability.md)).
+- `retries` applies only to the calls of the node itself, not to memory summary calls.
+- On `bedrock`, `retries` adds to the attempts the AWS SDK already makes (3 by default).
+- `retries` is not supported on nodes inside a `batch` group and is refused at load (`not_supported`).
 
 ## Where the answer goes
 

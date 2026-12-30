@@ -314,7 +314,7 @@ server, or an error, fails the node (`model_failed`).
 
 ```yaml
 - id: analyst
-  model: { id: smart, max_tokens: 2000 }
+  model: { id: smart, max_tokens: 2000, retries: 2 }   # retries: 0-10 on transient errors (default 0; not in batch)
   resources:
     prompt: analyze
     tools: [get_weather]

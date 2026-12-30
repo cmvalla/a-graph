@@ -238,9 +238,12 @@ impl Program {
             .models
             .get(&synt.model)
             .ok_or_else(|| fail(Rule::UnknownRef, format!("model `{}` is not built", synt.model)))?;
-        let response = self.invoke_model(node, &synt.model, llm, &call).await.map_err(|e| {
-            fail(Rule::ModelFailed, format!("summary of memory `{}`: {e}", memory.id)).with_detail_if(e.said())
-        })?;
+        let response = self
+            .invoke_model_once(node, &synt.model, llm, &call)
+            .await
+            .map_err(|e| {
+                fail(Rule::ModelFailed, format!("summary of memory `{}`: {e}", memory.id)).with_detail_if(e.said())
+            })?;
         let (stop, thought) = (response.stop_reason, !response.reasoning.is_empty());
         let summary = response.message.filter(|m| !m.trim().is_empty()).ok_or_else(|| {
             fail(

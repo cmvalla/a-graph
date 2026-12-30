@@ -148,7 +148,6 @@ keys! {
     MAX_TOKENS = "max_tokens",
     REASONING = "reasoning",
     RETRIES = "retries",
-    FALLBACK = "fallback",
     LOGPROBS = "logprobs",
     QUERY = "query",
     READ = "read",

@@ -58,7 +58,7 @@ pub(crate) const BATCH_TRIES: u32 = 10;
 
 /// An error that may not come again: the network, too many requests (429), a fault of the provider (5xx, the 529 of
 /// Anthropic when it is overloaded).
-fn transient(e: &ModelError) -> bool {
+pub(crate) fn transient(e: &ModelError) -> bool {
     match e {
         ModelError::Network { .. } => true,
         ModelError::Provider { status: Some(s), .. } => *s == 429 || (500..600).contains(s),

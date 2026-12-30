@@ -99,5 +99,11 @@ mod logprobs_before_util;
 #[path = "logprobs_in_json/logprobs_in_json.rs"]
 mod logprobs_in_json;
 
-#[path = "retry_fallback/retry_fallback.rs"]
-mod retry_fallback;
+#[path = "retry_transient/retry_transient.rs"]
+mod retry_transient;
+
+#[path = "retry_no_400/retry_no_400.rs"]
+mod retry_no_400;
+
+#[path = "retry_cap/retry_cap.rs"]
+mod retry_cap;
