@@ -121,12 +121,7 @@ async fn vertex_batch_flow() {
     inv1.max_tokens = Some(100);
 
     let mut inv2 = call("second question");
-    inv2.schema = Some(json!({
-        "type": "object",
-        "properties": { "b": { "type": "string" } },
-        "required": ["b"],
-        "additionalProperties": false
-    }));
+    inv2.schema = inv1.schema.clone();
 
     let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
     let results = vertex_batch_client(&base)
@@ -152,8 +147,8 @@ async fn vertex_batch_flow() {
     assert_eq!(lines.len(), 2);
     assert_eq!(lines[0]["key"], "REC00000000");
     assert_eq!(
-        lines[0]["request"]["generationConfig"]["responseMimeType"],
-        "application/json"
+        lines[0]["request"]["generationConfig"]["responseFormat"][0]["text"]["mimeType"],
+        "APPLICATION_JSON"
     );
     assert_eq!(
         lines[0]["request"]["generationConfig"]["thinkingConfig"]["thinkingLevel"],
@@ -207,18 +202,21 @@ async fn vertex_batch_flow() {
         ]
     );
 
-    // Verify uploaded JSONL uses responseJsonSchema (not deprecated responseSchema) with additionalProperties: false
+    // Verify uploaded JSONL uses generationConfig.responseFormat (not deprecated responseSchema/responseJsonSchema/responseMimeType)
     let uploaded_text = uploaded.lock().unwrap().clone();
     let first_record: Value = serde_json::from_str(uploaded_text.lines().next().unwrap()).unwrap();
+    let gen_cfg = &first_record["request"]["generationConfig"];
     assert_eq!(
-        first_record["request"]["generationConfig"]["responseJsonSchema"]["additionalProperties"],
+        gen_cfg["responseFormat"][0]["text"]["mimeType"],
+        json!("APPLICATION_JSON")
+    );
+    assert_eq!(
+        gen_cfg["responseFormat"][0]["text"]["schema"]["additionalProperties"],
         json!(false)
     );
-    assert!(
-        first_record["request"]["generationConfig"]
-            .get("responseSchema")
-            .is_none()
-    );
+    assert!(gen_cfg.get("responseSchema").is_none());
+    assert!(gen_cfg.get("responseJsonSchema").is_none());
+    assert!(gen_cfg.get("responseMimeType").is_none());
 
     // Bearer token was sent on all requests
     assert!(

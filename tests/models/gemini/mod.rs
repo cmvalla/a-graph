@@ -185,6 +185,9 @@ mod live_correction;
 #[path = "vertex_batch_flow/vertex_batch_flow.rs"]
 mod vertex_batch_flow;
 
+#[path = "vertex_batch_split/vertex_batch_split.rs"]
+mod vertex_batch_split;
+
 #[path = "vertex_batch_cancel/vertex_batch_cancel.rs"]
 mod vertex_batch_cancel;
 

@@ -88,7 +88,9 @@ written once and in this order (`block_shape`, `exactly_one`).
   the rest of the graph. A group may have no `out` only if none of its nodes sends its output on
   (`group_out_required`); then the group sends nothing on, and the next entry starts when the branches are done.
 - `limit`: in `parallel` and `concurrent`, how many branches run at the same time; in `batch`, how many requests go
-  in each job, the jobs being sent one after the other.
+  in each job, the jobs being sent one after the other. On `vertex_ai` with publisher `google`, a `batch` also runs as
+  one job per distinct output `schema` (plus one for nodes without a schema), because Vertex AI infers a single tabular
+  schema for each input JSONL file.
 
 The four groups differ only in how the branches run:
 
