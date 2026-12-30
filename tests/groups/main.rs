@@ -102,5 +102,20 @@ mod start_first_end_last;
 #[path = "structured_packed/structured_packed.rs"]
 mod structured_packed;
 
-#[path = "quotas/quotas.rs"]
-mod quotas;
+#[path = "quota_calls/quota_calls.rs"]
+mod quota_calls;
+
+#[path = "quota_tokens/quota_tokens.rs"]
+mod quota_tokens;
+
+#[path = "quota_parallel/quota_parallel.rs"]
+mod quota_parallel;
+
+#[path = "quota_batch_calls/quota_batch_calls.rs"]
+mod quota_batch_calls;
+
+#[path = "quota_batch_tokens/quota_batch_tokens.rs"]
+mod quota_batch_tokens;
+
+#[path = "quota_bad_value/quota_bad_value.rs"]
+mod quota_bad_value;

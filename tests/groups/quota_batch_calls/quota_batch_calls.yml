@@ -1,0 +1,41 @@
+graph_spec: "1.0"
+passport:
+  adl:
+    adl_spec: "0.3.0"
+    name: t
+    description: t
+    version: "1.0.0"
+    data_classification: { sensitivity: public }
+    permissions: { network: { allowed_hosts: [127.0.0.1] } }
+observability: { level: error }
+verbose: { level: off }
+models:
+  - id: m
+    provider: openai
+    model: gpt-5-mini
+    api_key: { env: A_GRAPH_TEST_QUOTA_OPENAI }
+    host: http://127.0.0.1:{{port:model}}
+    input: [text]
+    output: [text]
+graph:
+  max_model_calls: 2
+  nodes:
+    - id: start_n
+      model: { id: m }
+      message: { input: { user_message: true }, output: { node: true } }
+    - id: b1
+      model: { id: m }
+      message: { input: { agent_message: true }, output: { node: true } }
+    - id: b2
+      model: { id: m }
+      message: { input: { agent_message: true }, output: { node: true } }
+    - id: out_n
+      model: { id: m }
+      message: { input: { agent_message: true }, output: { assistant_message: true } }
+  edges:
+    - batch:
+        - in: start_n
+        - fan:
+            - next: b1
+            - next: b2
+        - out: out_n

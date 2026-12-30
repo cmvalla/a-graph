@@ -92,7 +92,7 @@ were produced:
 | `resources` | no | `prompts`, `tools`, `mcp_servers`, `media`, `skills` |
 | `external` | no | `vectordb`, `search`, `memory` |
 | `blackboards` | no | Markdown texts shared by the nodes |
-| `graph` | yes | `nodes` and `edges` |
+| `graph` | yes | `nodes`, `edges`, and optional `max_total_tokens` / `max_model_calls` (at least 1; exceeding either ends the run with `quota_exceeded`) |
 
 - **Order.** The blocks may be written in any order.
 - **Keys.** Only the keys of [the reference](graph.md) are accepted: a key not allowed where it is written is

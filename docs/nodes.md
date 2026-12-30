@@ -45,17 +45,19 @@ fails when it runs. How the two messages reach the prompt is explained in [promp
 A `graph` block may declare optional run-level limits, managed by `Quotas`:
 
 - `max_model_calls`: maximum number of model calls in a single run (at least 1). Includes node calls, tool rounds,
-  `react` controller turns, memory summaries, and every request inside a `batch` group.
+  `react` controller turns, memory summaries, and every request inside a `batch` group. Calls to embedding models do
+  not count towards either limit.
 - `max_total_tokens`: maximum cumulative tokens (`input_tokens + output_tokens + cache_read_tokens + cache_write_tokens`)
   across all calls in a single run (at least 1).
 
 When a limit is reached, the run stops before issuing the next call with the rule `quota_exceeded`:
 
-- **Paid answers are never discarded:** when a call completes and pushes cumulative usage to or above `max_total_tokens`,
-  its answer is kept and its `model.call` event is emitted normally; the next call in the run is refused with
-  `quota_exceeded`.
+- **Overshoot on the passing call:** the answer that pushes cumulative usage to or above `max_total_tokens` is still
+  used by its node and its `model.call` event is emitted normally; the next call in the run is refused with
+  `quota_exceeded`, which ends the run as failed (its caller gets the error and none of the final answers).
 - **Batches:** each `batch` chunk reserves its request count against `max_model_calls` before submission and adds the
-  tokens of every returned response to the cumulative counter.
+  tokens of every returned response to the cumulative counter when the job ends. A batch job can therefore pass
+  `max_total_tokens` with all of its answers together; the next call after the batch is refused with `quota_exceeded`.
 - **Parallel and concurrent groups:** branches check `max_total_tokens` before starting their call, so concurrent
   branches may overshoot `max_total_tokens` by up to one response per in-flight branch.
 
